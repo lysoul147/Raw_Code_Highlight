@@ -21,6 +21,7 @@
     let selectedLanguage = 'auto';
     let showLineNumbers = false;
     let sourceVisible = false;
+    let darkMode = true;
     let preEl = document.querySelector('pre');
     // GitHub raw pages put content in <pre>, try to capture it
     if (!preEl) {
@@ -59,6 +60,7 @@
 
       const render = () => {
         const language = selectedLanguage === 'auto' ? autoLanguage : selectedLanguage;
+        const effectiveDarkMode = sourceVisible ? true : darkMode;
 
         shadow.innerHTML = RawCodeViewer.renderCodeView({
           text: normalized,
@@ -66,7 +68,8 @@
           selectedLanguage,
           showLineNumbers,
           lineModel,
-          sourceVisible
+          sourceVisible,
+          darkMode: effectiveDarkMode
         });
 
         const controls = shadow.querySelector('.rcv-controls');
@@ -77,6 +80,7 @@
         const toggle = shadow.querySelector('[data-action="toggle-source"]');
       const select = shadow.querySelector('[data-action="language-select"]');
       const linesToggle = shadow.querySelector('[data-action="toggle-lines"]');
+      const themeToggle = shadow.querySelector('[data-action="toggle-theme"]');
 
       if (toggle) {
         toggle.addEventListener('click', () => {
@@ -100,6 +104,13 @@
           if (shell) {
             shell.classList.toggle('show-lines', showLineNumbers);
           }
+        });
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          darkMode = !darkMode;
+          render();
         });
       }
 
