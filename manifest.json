@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Raw Code Viewer",
+  "version": "0.1.0",
+  "description": "Replace raw text code pages with a syntax-highlighted code view and a toggle back to raw text.",
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.bundle.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
