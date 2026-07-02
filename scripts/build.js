@@ -22,9 +22,17 @@ async function main() {
 
   fs.rmSync(distRoot, { recursive: true, force: true });
   fs.mkdirSync(path.join(distRoot, 'src'), { recursive: true });
+  fs.mkdirSync(path.join(distRoot, 'icons'), { recursive: true });
   fs.copyFileSync(path.join(root, 'README.md'), path.join(distRoot, 'README.md'));
   fs.copyFileSync(path.join(root, 'manifest.json'), path.join(distRoot, 'manifest.json'));
   fs.copyFileSync(bundleOutfile, distBundleOutfile);
+
+  // Copy icons
+  const iconsSrc = path.join(root, 'icons');
+  const iconsDist = path.join(distRoot, 'icons');
+  for (const icon of fs.readdirSync(iconsSrc)) {
+    fs.copyFileSync(path.join(iconsSrc, icon), path.join(iconsDist, icon));
+  }
 
   if (process.argv.includes('--dist')) {
     return;
