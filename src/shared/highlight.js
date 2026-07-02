@@ -1,31 +1,41 @@
 const hljs = require('highlight.js/lib/common');
 
-const LANGUAGE_OPTIONS = [
-  ['auto', '自动识别'],
-  ['text', '纯文本'],
-  ['html', 'HTML'],
-  ['xml', 'XML'],
-  ['javascript', 'JavaScript'],
-  ['typescript', 'TypeScript'],
-  ['json', 'JSON'],
-  ['css', 'CSS'],
-  ['python', 'Python'],
-  ['bash', 'Bash'],
-  ['go', 'Go'],
-  ['rust', 'Rust'],
-  ['java', 'Java'],
-  ['c', 'C'],
-  ['cpp', 'C++'],
-  ['csharp', 'C#'],
-  ['php', 'PHP'],
-  ['ruby', 'Ruby'],
-  ['sql', 'SQL'],
-  ['markdown', 'Markdown'],
-  ['yaml', 'YAML'],
-  ['ini', 'INI'],
-  ['makefile', 'Makefile'],
-  ['diff', 'Diff']
-];
+function getLanguageOptions() {
+  const RawCodeViewer =
+    (typeof globalThis !== 'undefined' && globalThis.RawCodeViewer) ||
+    (typeof window !== 'undefined' && window.RawCodeViewer) ||
+    {};
+  const t = RawCodeViewer.i18n && RawCodeViewer.i18n.t ? RawCodeViewer.i18n.t : (key) => key;
+
+  return [
+    ['auto', t('autoDetect')],
+    ['text', t('plainText')],
+    ['html', 'HTML'],
+    ['xml', 'XML'],
+    ['javascript', 'JavaScript'],
+    ['typescript', 'TypeScript'],
+    ['json', 'JSON'],
+    ['css', 'CSS'],
+    ['python', 'Python'],
+    ['bash', 'Bash'],
+    ['go', 'Go'],
+    ['rust', 'Rust'],
+    ['java', 'Java'],
+    ['c', 'C'],
+    ['cpp', 'C++'],
+    ['csharp', 'C#'],
+    ['php', 'PHP'],
+    ['ruby', 'Ruby'],
+    ['sql', 'SQL'],
+    ['markdown', 'Markdown'],
+    ['yaml', 'YAML'],
+    ['ini', 'INI'],
+    ['makefile', 'Makefile'],
+    ['diff', 'Diff']
+  ];
+}
+
+const LANGUAGE_OPTIONS = getLanguageOptions();
 
 const AUTO_LANGUAGE_SUBSET = [
   'html',

@@ -1,3 +1,4 @@
+require('./shared/i18n');
 require('./shared/constants');
 require('./shared/detect');
 require('./shared/format');

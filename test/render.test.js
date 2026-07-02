@@ -1,5 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+
+globalThis.navigator = { language: 'zh-CN' };
+require('../src/shared/i18n');
 const { renderCodeView } = require('../src/shared/render');
 
 test('renderCodeView escapes raw html and renders code', () => {
