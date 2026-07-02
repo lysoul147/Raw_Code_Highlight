@@ -3,7 +3,7 @@ const path = require('node:path');
 const esbuild = require('esbuild');
 
 const root = path.resolve(__dirname, '..');
-const distRoot = path.join(root, 'dist', 'raw-code-viewer-chrome');
+const distRoot = path.join(root, 'dist', 'raw-code-highlight-chrome');
 const bundleOutfile = path.join(root, 'content.bundle.js');
 const distBundleOutfile = path.join(distRoot, 'content.bundle.js');
 

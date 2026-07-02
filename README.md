@@ -1,4 +1,4 @@
-# Raw Code Viewer
+# Raw Code Highlight
 
 Chrome extension that replaces raw/plain-text code pages with a syntax-highlighted code view and keeps a toggle back to the original text.
 
@@ -11,15 +11,15 @@ npm run build
 This generates:
 
 - `content.bundle.js` at the repository root
-- `dist/raw-code-viewer-chrome/` for Chrome loading
-- `dist/raw-code-viewer-chrome.zip` for sharing
+- `dist/raw-code-highlight-chrome/` for Chrome loading
+- `dist/raw-code-highlight-chrome.zip` for sharing
 
 ## Install locally
 
 1. Open `chrome://extensions`
 2. Enable `Developer mode`
 3. Click `Load unpacked`
-4. Select `dist/raw-code-viewer-chrome/` after running the build
+4. Select `dist/raw-code-highlight-chrome/` after running the build
 5. For local files, open the extension card and enable `Allow access to file URLs`
 
 ## What it does

@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Raw Code Viewer",
+  "name": "Raw Code Highlight",
   "version": "0.1.0",
   "description": "Replace raw text code pages with a syntax-highlighted code view and a toggle back to raw text.",
   "host_permissions": ["<all_urls>"],

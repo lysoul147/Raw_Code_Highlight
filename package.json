@@ -1,5 +1,5 @@
 {
-  "name": "raw-code-viewer",
+  "name": "raw-code-highlight",
   "private": true,
   "scripts": {
     "build": "node scripts/build.js",
